@@ -1,4 +1,4 @@
-name: CI
+name: verificar-api
 
 on:
   push:
@@ -12,5 +12,14 @@ jobs:
     - name: Baixar código
       uses: actions/checkout@v3
 
-    - name: Teste simples
-      run: echo "CI funcionando!"
+    - name: Configurar Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Instalar dependências
+      run: |
+        pip install -r requirements.txt
+
+    - name: Rodar testes
+      run: pytest"CI funcionando!"
